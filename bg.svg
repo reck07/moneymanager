@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract pink and purple dashboard background">
+  <defs>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F08BC4" stop-opacity=".28"/>
+      <stop offset="22%" stop-color="#F08BC4" stop-opacity=".20"/>
+      <stop offset="48%" stop-color="#F08BC4" stop-opacity=".10"/>
+      <stop offset="74%" stop-color="#F08BC4" stop-opacity=".03"/>
+      <stop offset="100%" stop-color="#F08BC4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity=".26"/>
+      <stop offset="22%" stop-color="#A78BFA" stop-opacity=".18"/>
+      <stop offset="48%" stop-color="#A78BFA" stop-opacity=".09"/>
+      <stop offset="74%" stop-color="#A78BFA" stop-opacity=".025"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F08BC4"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="55%" stop-color="#09060D" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#09060D" stop-opacity=".55"/>
+    </radialGradient>
+    <pattern id="grid" width="160" height="140" patternUnits="userSpaceOnUse">
+      <path d="M160 0H0V140" fill="none" stroke="#F8F2FA" stroke-opacity=".032" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#09060D"/>
+
+  <ellipse cx="1400" cy="60" rx="700" ry="560" fill="url(#pinkGlow)"/>
+  <ellipse cx="110" cy="790" rx="700" ry="600" fill="url(#purpleGlow)"/>
+  <ellipse cx="760" cy="1060" rx="780" ry="360" fill="url(#pinkGlow)" opacity=".4"/>
+
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <g fill="none" stroke="url(#ring)" stroke-opacity=".12" stroke-width="1.4">
+    <circle cx="1320" cy="240" r="220"/>
+    <circle cx="1320" cy="240" r="330"/>
+    <path d="M-60 820C220 640 480 940 780 760s500-300 880-90"/>
+    <path d="M-40 875C250 705 510 985 805 805s520-300 870-120"/>
+  </g>
+
+  <text x="800" y="565" text-anchor="middle" fill="#F8F2FA" fill-opacity=".018"
+        font-family="Arial,Helvetica,sans-serif" font-size="320" font-weight="700" letter-spacing="36">MONEY</text>
+
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "name": "Money Tracker",
+  "short_name": "Money",
+  "description": "A private monthly income and expense tracker backed by Supabase.",
+  "start_url": "./?src=pwa",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E21C21",
+  "prev_url": "?",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Transaction",
+      "short_name": "New Tx",
+      "url": "/#addCard",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "View Assets",
+      "short_name": "Assets",
+      "url": "/#assetsCard",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["finance", "personal"],
+  "display_override": ["standalone", "browser"],
+  "iarc_rating_id": ""
+}
