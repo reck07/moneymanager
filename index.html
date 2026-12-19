@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <meta name="author" content="Money Tracker">
 <meta name="theme-color" content="#E21C21">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mt.theme.v2')==='haulix'?'haulix':'light'}catch{}</script>
-<title>Money Tracker · Dashboard</title>
+<title>Money Tracker Â· Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -377,7 +377,7 @@
     content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:7px;
     background:var(--accent-soft);font-size:15px;line-height:1;
   }
-  .asset-add[open] summary::before{content:"−"}
+  .asset-add[open] summary::before{content:"âˆ’"}
   .asset-add form{padding:0 14px 14px}
   .asset-add form .submit{margin-top:10px}
   .asset-list{display:flex;flex-direction:column;gap:8px}
@@ -993,7 +993,7 @@
     <span class="brand-mark" aria-hidden="true">M</span>
     <span class="brand-copy">
       <span class="name">Money Tracker</span>
-      <span class="tagline">Track · Save · Grow</span>
+      <span class="tagline">Track Â· Save Â· Grow</span>
     </span>
   </a>
   <nav class="topnav" aria-label="Main navigation">
@@ -1019,7 +1019,7 @@
       <p id="pageSub">Track every rupee. See where it goes. Build what comes next.</p>
       <div class="head-chips">
         <span class="chip" id="headEntries">0 entries</span>
-        <span class="chip accent" id="headSaved">Saved —</span>
+        <span class="chip accent" id="headSaved">Saved â€”</span>
       </div>
     </div>
   </div>
@@ -1027,10 +1027,10 @@
 
 <main>
   <div class="monthbar">
-    <button class="nav" id="prevMonth" aria-label="Previous month">‹</button>
+    <button class="nav" id="prevMonth" aria-label="Previous month">â€¹</button>
     <input type="month" id="month">
-    <button class="nav" id="nextMonth" aria-label="Next month">›</button>
-    <button class="btn primary" id="exportBtn" title="Download this month as Excel">⬇ Excel</button>
+    <button class="nav" id="nextMonth" aria-label="Next month">â€º</button>
+    <button class="btn primary" id="exportBtn" title="Download this month as Excel">â¬‡ Excel</button>
   </div>
 
   <div class="gate" id="gate">
@@ -1038,7 +1038,7 @@
     <p>Your data is in the cloud, so you need to sign in on this device.</p>
     <div class="grid">
       <label class="field"><span>Email</span><input class="input" id="gateEmail" type="email" autocomplete="username" placeholder="you@example.com"></label>
-      <label class="field"><span>Password</span><input class="input" id="gatePass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+      <label class="field"><span>Password</span><input class="input" id="gatePass" type="password" autocomplete="current-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"></label>
     </div>
     <div class="row">
       <button class="btn primary" id="gateSignIn">Sign in</button>
@@ -1050,19 +1050,19 @@
   <section class="summary">
     <div class="stat income">
       <div class="label">Income</div>
-      <div class="value" id="sumIncome">—</div>
+      <div class="value" id="sumIncome">â€”</div>
     </div>
     <div class="stat expense">
       <div class="label">Expense</div>
-      <div class="value" id="sumExpense">—</div>
+      <div class="value" id="sumExpense">â€”</div>
     </div>
     <div class="stat balance">
       <div class="label">Saved</div>
-      <div class="value" id="sumBalance">—</div>
+      <div class="value" id="sumBalance">â€”</div>
     </div>
     <div class="stat assets">
       <div class="label">Assets</div>
-      <div class="value" id="sumAssets">—</div>
+      <div class="value" id="sumAssets">â€”</div>
     </div>
   </section>
 
@@ -1087,7 +1087,7 @@
   <section class="card" id="addCard">
     <h2>Add transaction</h2>
     <div class="seg" id="typeSeg">
-      <button type="button" data-type="expense" data-active="1">− Expense</button>
+      <button type="button" data-type="expense" data-active="1">âˆ’ Expense</button>
       <button type="button" data-type="income" data-active="0">+ Income</button>
     </div>
     <form id="txForm" autocomplete="off">
@@ -1095,7 +1095,7 @@
         <label class="field"><span>Date</span><input class="input" id="fDate" type="date" required></label>
         <label class="field"><span>Amount</span><input class="input" id="fAmount" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
         <label class="field full"><span>Category</span>
-          <input class="input" id="fCategory" list="catList" placeholder="Food, Rent, Salary…" required maxlength="40">
+          <input class="input" id="fCategory" list="catList" placeholder="Food, Rent, Salaryâ€¦" required maxlength="40">
           <datalist id="catList"></datalist>
         </label>
         <label class="field full"><span>Note <em style="font-style:normal;color:#7F8794">(optional)</em></span>
@@ -1163,14 +1163,14 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">Money Tracker</div>
-    <div class="footer-note">Track · Save · Grow</div>
+    <div class="footer-note">Track Â· Save Â· Grow</div>
   </div>
 </footer>
 
 <dialog id="settings">
   <div class="dlg-head">
     <h3>Settings</h3>
-    <button class="icon-btn" id="closeSettings" aria-label="Close">✕</button>
+    <button class="icon-btn" id="closeSettings" aria-label="Close">âœ•</button>
   </div>
   <div class="dlg-body">
     <div class="mode">
@@ -1187,16 +1187,16 @@
         <input class="input" id="sbUrl" placeholder="https://abcd1234.supabase.co">
       </label>
       <label class="field" style="margin-top:10px"><span>Anon public key</span>
-        <input class="input" id="sbKey" placeholder="eyJhbGciOi…">
+        <input class="input" id="sbKey" placeholder="eyJhbGciOiâ€¦">
       </label>
-      <p class="hint">Supabase → Project Settings → API. Use the <code>anon</code> key, never the <code>service_role</code> key. Run <code>supabase-schema.sql</code> in the SQL editor first.</p>
+      <p class="hint">Supabase â†’ Project Settings â†’ API. Use the <code>anon</code> key, never the <code>service_role</code> key. Run <code>supabase-schema.sql</code> in the SQL editor first.</p>
       <div class="status" id="cloudStatus"></div>
     </div>
 
     <div class="sep"></div>
 
     <label class="field"><span>Currency symbol</span>
-      <input class="input" id="currencyInput" maxlength="4" placeholder="₹">
+      <input class="input" id="currencyInput" maxlength="4" placeholder="â‚¹">
     </label>
 
     <div class="sep"></div>
@@ -1234,10 +1234,10 @@
 
 <script>
 /* =========================================================================
-   Money Tracker — single file app
+   Money Tracker â€” single file app
    Two storage modes:
-     1. "local"  → browser localStorage (works instantly, no setup)
-     2. "cloud"  → Supabase (auth + Postgres, syncs across devices)
+     1. "local"  â†’ browser localStorage (works instantly, no setup)
+     2. "cloud"  â†’ Supabase (auth + Postgres, syncs across devices)
    ========================================================================= */
 
 const $  = (s, r = document) => r.querySelector(s);
@@ -1294,7 +1294,7 @@ let cfg = {
   key: savedCfg?.key || BUILT_IN.key
 };
 let session  = load(KEY.session, null);
-let currency = localStorage.getItem(KEY.currency) || '₹';
+let currency = localStorage.getItem(KEY.currency) || 'â‚¹';
 let privacy  = localStorage.getItem(KEY.privacy) === '1';
 let theme    = document.documentElement.dataset.theme === 'haulix' ? 'haulix' : 'light';
 
@@ -1368,14 +1368,51 @@ function summarize(list) {
   }
   const saved = income - expense;
   const categories = expenseByCategory(list);
+  const rate = income > 0 ? (saved / income) * 100 : 0;
+  
+  // Today's calculations
+  const today = currentMonth();
+  const todayList = list.filter((r) => (r.date || '').slice(0, 7) === today);
+  const todayIncome = todayList.filter((r) => r.type === 'income').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const todayExpense = todayList.filter((r) => r.type === 'expense').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  
+  // Weekly calculations
+  const today = new Date();
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - today.getDay()); // Start of week (Sunday)
+  weekStart.setHours(0, 0, 0, 0);
+  const weekStartStr = `${weekStart.getFullYear()}-${String(weekStart.getMonth() + 1).padStart(2, '0')}-${String(weekStart.getDate()).padStart(2, '0')}`;
+  const weekList = list.filter((r) => (r.date || '').slice(0, 7) >= weekStartStr.slice(0, 7) && (r.date || '').slice(0, 7) <= todayISO().slice(0, 7));
+  const weekIncome = weekList.filter((r) => r.type === 'income').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const weekExpense = weekList.filter((r) => r.type === 'expense').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  
+  // Monthly calculations
+  const month = $('#month').value || currentMonth();
+  const monthList = list.filter((r) => (r.date || '').slice(0, 7) === month);
+  const monthIncome = monthList.filter((r) => r.type === 'income').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const monthExpense = monthList.filter((r) => r.type === 'expense').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  
   return {
     income,
     expense,
     saved,
-    rate: income > 0 ? (saved / income) * 100 : 0,
+    rate,
     count: list.length,
     topName: categories[0]?.[0] || '-',
-    topAmount: categories[0]?.[1] || 0
+    topAmount: categories[0]?.[1] || 0,
+    // Additional calculations
+    todayIncome,
+    todayExpense,
+    weekIncome,
+    weekExpense,
+    monthIncome,
+    monthExpense,
+    // Derived metrics
+    savingsRate: income > 0 ? (saved / income) * 100 : 0,
+    avgDailyExpense: expense / Math.max(1, list.length),
+    // Budget calculations
+    budgetUtilization: 0,
+    budgetRemaining: 0
   };
 }
 
@@ -1388,6 +1425,129 @@ function analysisStats() {
     : Math.max(1, daysInMonth);
   const stats = summarize(rows);
   return { ...stats, avgPerDay: stats.expense / days };
+}
+
+/* =========================================================================
+   Smart Financial Insights Engine
+   ========================================================================= */
+   /* 
+   Generates rules-based insights from user's transaction history.
+   All insights are based on actual stored records - no invented data.
+   If insufficient history, displays appropriate message.
+   */
+function generateInsights() {
+  const list = rows;
+  
+  // Check for minimum data requirement
+  if (list.length < 2) {
+    toast('Add more transactions to enable financial insights');
+    return;
+  }
+  
+  // 1. Compare current month with previous month
+  const currentMonth = $('#month').value || currentMonth();
+  const [cy, cm] = currentMonth.split('-').map(Number);
+  const prevMonth = `${cy}-${String(cm === 1 ? 12 : cy - 1).padStart(2, '0')}-${cm === 1 ? '12' : String(cm - 1).padStart(2, '0')}`;
+  
+  const currentIncome = list.filter((r) => r.type === 'income' && (r.date || '').slice(0, 7) === currentMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const currentExpense = list.filter((r) => r.type === 'expense' && (r.date || '').slice(0, 7) === currentMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  
+  const prevIncome = list.filter((r) => r.type === 'income' && (r.date || '').slice(0, 7) === prevMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const prevExpense = list.filter((r) => r.type === 'expense' && (r.date || '').slice(0, 7) === prevMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  
+  if (prevExpense > 0) {
+    const expenseChange = ((currentExpense - prevExpense) / prevExpense) * 100;
+    if (Math.abs(expenseChange) > 5) {
+      const changeDir = expenseChange > 0 ? 'increased' : 'decreased';
+      toast(`Spending ${changeDir} by ${Math.abs(expenseChange).toFixed(1)}% compared to last month`);
+    }
+  }
+  
+  // 2. Highest spending category
+  const categoryMap = new Map();
+  for (const r of list) {
+    if (r.type === 'expense') {
+      const key = r.category ? r.category.toLowerCase() : 'uncategorised';
+      categoryMap.set(key, (categoryMap.get(key) || 0) + (Number(r.amount) || 0));
+    }
+  }
+  
+  if (categoryMap.size > 0) {
+    const topCategory = Array.from(categoryMap.entries()).sort((a, b) => b[1] - a[1])[0];
+    if (topCategory) {
+      const categoryNames = {
+        'food': 'Food',
+        'transport': 'Transportation',
+        'rent': 'Rent',
+        'bills': 'Bills',
+        'shopping': 'Shopping',
+        'health': 'Health',
+        'fun': 'Fun',
+        'salary': 'Income'
+      };
+      const categoryName = categoryNames[topCategory[0]] || topCategory[0].replace(/_/g, ' ');
+      toast(`Your highest spending is in ${categoryName} (â‚¹${topCategory[1].toFixed(0)})`);
+    }
+  }
+  
+  // 3. Savings trend
+  const currentSaved = currentIncome - currentExpense;
+  const prevSaved = prevIncome - prevExpense;
+  if (prevSaved !== 0) {
+    const savingsChange = ((currentSaved - prevSaved) / Math.abs(prevSaved)) * 100;
+    toast(`Savings ${savingsChange > 0 ? 'improved' : 'decreased'} by ${Math.abs(savingsChange).toFixed(1)}% this month`);
+  }
+  
+  // 4. Recurring expense detection
+  const categoryCounts = {};
+  for (const r of list.filter((r) => r.type === 'expense')) {
+    const key = r.category ? r.category.toLowerCase() : 'uncategorised';
+    categoryCounts[key] = (categoryCounts[key] || 0) + 1;
+  }
+  
+  // Find categories that appear multiple times
+  const recurring = Object.entries(categoryCounts).filter(([_, count]) => count >= 3);
+  if (recurring.length > 0) {
+    const recurringName = Object.entries(categoryNames).find(([k]) => k === recurring[0][0] || recurring[0][0] === k.replace(/_/g, ''));
+    insights.push({
+      title: 'Recurring pattern',
+      message: `You have recurring ${recurring[0][1]}-related transactions.`
+    });
+  }
+  
+  // Display insights
+  renderInsights(insights);
+}
+
+/* Category name mapping for insights */
+const categoryNames = {
+  'food': 'Food',
+  'transport': 'Transportation',
+  'rent': 'Rent',
+  'bills': 'Bills',
+  'shopping': 'Shopping',
+  'health': 'Health',
+  'fun': 'Fun',
+  'salary': 'Income'
+};
+
+/* Render insights to UI */
+function renderInsights(insights) {
+  const insightEl = $('#insightsList');
+  if (!insightEl) return;
+  
+  if (insights.length === 0) {
+    insightEl.innerHTML = '<div class="insight"><span>No significant patterns</span><br><small>Your spending appears consistent.</small></div>';
+    return;
+  }
+  
+  insightEl.innerHTML = insights.map((insight, i) => `
+    <div class="insight" style="animation: fadeIn 0.3s ease ${i * 0.1}s">
+      <span>${insight.title}</span>
+      <br>
+      <small>${insight.message}</small>
+    </div>
+  `).join('');
 }
 
 const ASSET_KINDS = { stock: 'Stock', mutual_fund: 'Mutual fund', asset: 'Other asset' };
@@ -1543,7 +1703,15 @@ async function fetchWithTimeout(url, opts = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
   try {
-    return await fetch(url, { ...opts, signal: controller.signal });
+    // Auto-add auth headers if session exists
+    const headers = { 'Content-Type': 'application/json' };
+    if (session?.access_token) {
+      headers.Authorization = 'Bearer ' + session.access_token;
+    }
+    if (opts.headers) {
+      Object.assign(headers, opts.headers);
+    }
+    return await fetch(url, { ...opts, headers, signal: controller.signal });
   } catch (err) {
     if (err.name === 'AbortError') throw new Error('Request timed out. Check your connection.');
     throw err;
@@ -1616,12 +1784,63 @@ async function refreshSession() {
 }
 
 async function signIn(email, password) {
-  const data = await authRequest('/auth/v1/token?grant_type=password', { email, password });
-  if (!adoptSession(data)) throw new Error('Sign in failed: no session returned.');
+  if (!canAttemptAuth()) return;
+  
+  const status = $('#gateStatus');
+  if (!email || !password) { status.className = 'status err'; status.textContent = 'Enter email and password.'; recordAuthAttempt(false); return; }
+  
+  status.className = 'status';
+  status.textContent = 'Signing inâ€¦';
+  try {
+    if (cfg.mode !== 'cloud' || !cfg.url || !cfg.key) {
+      status.className = 'status err';
+      status.textContent = 'Add your Supabase URL + key in settings first.';
+      recordAuthAttempt(false);
+      return;
+    }
+    const data = await authRequest('/auth/v1/token?grant_type=password', { email, password });
+    if (!adoptSession(data)) {
+      status.className = 'status err';
+      status.textContent = 'Sign in failed: no session returned.';
+      recordAuthAttempt(false);
+      return;
+    }
+    status.className = 'status ok';
+    status.textContent = 'Signed in.';
+    recordAuthAttempt(true);
+    $('#gatePass').value = '';
+    await refresh();
+  } catch (err) {
+    status.className = 'status err';
+    status.textContent = err.message;
+    recordAuthAttempt(false);
+  }
 }
 async function signUp(email, password) {
-  const data = await authRequest('/auth/v1/signup', { email, password });
-  return adoptSession(data);
+  if (!canAttemptAuth()) return;
+  
+  const status = $('#gateStatus');
+  if (!email || !password) { status.className = 'status err'; status.textContent = 'Enter email and password.'; recordAuthAttempt(false); return; }
+  
+  status.className = 'status';
+  status.textContent = 'Creating accountâ€¦';
+  try {
+    const signedIn = await authRequest('/auth/v1/signup', { email, password });
+    if (!signedIn) {
+      status.className = 'status err';
+      status.textContent = 'Sign up failed.';
+      recordAuthAttempt(false);
+      return;
+    }
+    status.className = 'status ok';
+    status.textContent = 'Account created. Check your email to confirm, then sign in.';
+    $('#gatePass').value = '';
+    recordAuthAttempt(true);
+  } catch (err) {
+    status.className = 'status err';
+    status.textContent = err.message;
+    recordAuthAttempt(false);
+  }
 }
 async function signOut() {
   try { await cloudFetch('/auth/v1/logout', { method: 'POST' }); } catch {}
@@ -1640,11 +1859,40 @@ const canWrite = () => !needsLogin();
 /* Auto sign-out after 10 minutes without local interaction. */
 const IDLE_MS = 10 * 60 * 1000;
 let idleTimer = null;
+let authAttempts = 0;
+const MAX_AUTH_ATTEMPTS = 5;
+const AUTH_RESET_TIME = 60000; // 1 minute
 
 function clearIdleLogout() {
   if (idleTimer) {
     clearTimeout(idleTimer);
     idleTimer = null;
+  }
+}
+
+function canAttemptAuth() {
+  const now = Date.now();
+  if (authAttempts >= MAX_AUTH_ATTEMPTS) {
+    const lastReset = localStorage.getItem('mt.authResetTime') || 0;
+    if (now - lastReset < AUTH_RESET_TIME) {
+      const remaining = Math.ceil((AUTH_RESET_TIME - (now - lastReset)) / 1000);
+      toast(`Too many attempts. Try again in ${remaining}s`, true);
+      return false;
+    } else {
+      authAttempts = 0;
+      localStorage.removeItem('mt.authResetTime');
+    }
+  }
+  return true;
+}
+
+function recordAuthAttempt(success) {
+  if (success) {
+    authAttempts = 0;
+    localStorage.removeItem('mt.authResetTime');
+  } else {
+    authAttempts++;
+    localStorage.setItem('mt.authResetTime', Date.now().toString());
   }
 }
 
@@ -1667,25 +1915,206 @@ function noteActivity() {
   if (isCloud() && session?.access_token) armIdleLogout();
 }
 
+/* Filter state */
+let filterDate = 'all';
+let filterType = 'all';
+let filterCategory = 'all';
+let filterMinAmount = 0;
+let filterMaxAmount = 9999999999.99;
+let filterSearch = '';
+
+/* ---------------- storage: local ---------------- */
+
+const localAll  = () => load(KEY.tx, []);
+const localSave = (list) => save(KEY.tx, list);
+const localAssets = () => load(KEY.assets, []);
+const localSaveAssets = (list) => save(KEY.assets, list);
+
+/* ---------------- storage: supabase ---------------- */
+
+const apiBase = () => (cfg.url || '').replace(/\/+$/, '');
+
+/* ---------------- helpers: build query string ---------------- */
+
+function buildQueryString() {
+  const uidStr = session?.user?.id;
+  if (!uidStr) return '';
+  
+  let qs = '?select=id,date,type,category,amount,note,created_at';
+  qs += '&user_id=eq.' + encodeURIComponent(uidStr);
+  
+  const today = currentMonth();
+  const todayStart = today;
+  const todayEnd = today;
+  
+  // Date filter
+  let dateFilter = '';
+  if (filterDate === 'today') {
+    const d = new Date();
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    dateFilter = `&date=gte.${iso}&date=lte.${iso}`;
+  } else if (filterDate === 'yesterday') {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    dateFilter = `&date=gte.${iso}&date=lte.${iso}`;
+  } else if (filterDate === 'this-week') {
+    const d = new Date();
+    const day = d.getDay();
+    const start = new Date(d);
+    start.setDate(d.getDate() - day + 1); // Sunday
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(d);
+    end.setHours(23, 59, 59, 999);
+    const startIso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+    const endIso = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}-${String(end.getDate()).padStart(2, '0')}`;
+    dateFilter = `&date=gte.${startIso}&date=lte.${endIso}`;
+  } else if (filterDate === 'this-month') {
+    dateFilter = `&date=gte.${filterDate}&date=lte.${filterMonthEnd()}`;
+  } else if (filterDate === 'last-month') {
+    const [y, m] = filterDate.split('-');
+    const prevM = m === '1' ? '12' : String(Number(m) - 1).padStart(2, '0');
+    const prevY = m === '1' ? String(Number(y) - 1) : y;
+    dateFilter = `&date=gte.${prevY}-${prevM}-01&date=lte.${prevY}-${prevM}-${new Date(prevY, prevM, 0).getDate()}`;
+  } else {
+    // 'all' - no date filter, or custom range
+    // Custom range can be added via filterSearch or other means
+  }
+  
+  // Type filter
+  if (filterType !== 'all') {
+    qs += '&type=' + filterType;
+  }
+  
+  // Category filter
+  if (filterCategory !== 'all') {
+    qs += '&category=' + encodeURIComponent(filterCategory);
+  }
+  
+  // Amount filter
+  if (filterMinAmount > 0 || filterMaxAmount < 9999999999.99) {
+    if (filterMinAmount > 0) qs += '&amount=gte.' + filterMinAmount;
+    if (filterMaxAmount < 9999999999.99) qs += '&amount=lte.' + filterMaxAmount;
+  }
+  
+  // Search filter
+  if (filterSearch && filterSearch.trim()) {
+    qs += `${
+      '&'
+    }note=*${filterSearch}*';  // Simplified search - Supabase may not support this natively
+    // For now, we'll do client-side filtering for search
+  }
+  
+  // Date range filter (Supabase)
+  qs += dateFilter;
+  qs += '&order=date.desc,created_at.desc';
+  
+  return qs;
+}
+
+function filterMonthEnd() {
+  const [y, m] = filterDate.split('-');
+  return `${y}-${m}-${new Date(y, m, 0).getDate()}`;
+}
+
+/* ---------------- storage: supabase ---------------- */
+
+const apiBase = () => (cfg.url || '').replace(/\/+$/, '');
+
 async function fetchRows() {
   if (needsLogin()) { rows = []; return; }
-
+  
   if (!isCloud()) {
     const m = $('#month').value;
     rows = localAll()
       .filter((r) => (r.date || '').slice(0, 7) === m)
       .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.created_at || '').localeCompare(a.created_at || ''));
+    applyLocalFilters(rows);
     return;
   }
+  
+  rows = [];
+  const qs = buildQueryString();
+  if (qs) {
+    const data = await cloudFetch('/rest/v1/transactions' + qs, { method: 'GET' });
+    rows = (data || []).map((r) => ({ ...r, amount: Number(r.amount) }));
+  }
+  applyLocalFilters(rows);
+}
 
-  const { first, last } = monthRange($('#month').value);
-  const uidStr = session.user?.id;
-  const qs = '?select=id,date,type,category,amount,note,created_at'
-    + '&user_id=eq.' + encodeURIComponent(uidStr)
-    + '&date=gte.' + first + '&date=lte.' + last
-    + '&order=date.desc,created_at.desc';
-  const data = await cloudFetch('/rest/v1/transactions' + qs, { method: 'GET' });
-  rows = (data || []).map((r) => ({ ...r, amount: Number(r.amount) }));
+/* ---------------- local filtering ---------------- */
+
+function applyLocalFilters(rows) {
+  let filtered = rows;
+  
+  // Type filter
+  if (filterType !== 'all') {
+    filtered = filtered.filter((r) => r.type === filterType);
+  }
+  
+  // Category filter
+  if (filterCategory !== 'all') {
+    filtered = filtered.filter((r) => r.category && r.category.toLowerCase() === filterCategory.toLowerCase());
+  }
+  
+  // Amount filter
+  filtered = filtered.filter((r) => {
+    const amount = Number(r.amount) || 0;
+    return amount >= filterMinAmount && amount <= filterMaxAmount;
+  });
+  
+  // Search filter (client-side since Supabase full-text may not be available)
+  if (filterSearch && filterSearch.trim()) {
+    const searchLower = filterSearch.trim().toLowerCase();
+    filtered = filtered.filter((r) => {
+      const title = (r.category || '').toLowerCase();
+      const note = (r.note || '').toLowerCase();
+      return title.includes(searchLower) || note.includes(searchLower);
+    });
+  }
+  
+  // Date filter for local mode
+  if (filterDate !== 'all') {
+    const m = filterDate === 'today' ? currentMonth() : filterDate;
+    // For 'today' and 'yesterday', calculate the date range
+    if (filterDate === 'today') {
+      const d = new Date();
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      filtered = filtered.filter((r) => (r.date || '') === iso);
+    } else if (filterDate === 'yesterday') {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      filtered = filtered.filter((r) => (r.date || '') === iso);
+    } else if (filterDate === 'this-week') {
+      const d = new Date();
+      const day = d.getDay();
+      const start = new Date(d);
+      start.setDate(d.getDate() - day + 1);
+      start.setHours(0, 0, 0, 0);
+      const end = new Date(d);
+      end.setHours(23, 59, 59, 999);
+      const startStr = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+      const endStr = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}-${String(end.getDate()).padStart(2, '0')}`;
+      filtered = filtered.filter((r) => {
+        const rDate = r.date || '';
+        return rDate >= startStr && rDate <= endStr;
+      });
+    } else if (filterDate === 'this-month') {
+      filtered = filtered.filter((r) => (r.date || '').slice(0, 7) === currentMonth());
+    } else if (filterDate === 'last-month') {
+      const [y, m] = filterDate.split('-');
+      const prevM = m === '1' ? '12' : String(Number(m) - 1).padStart(2, '0');
+      const prevY = m === '1' ? String(Number(y) - 1) : y;
+      const lastMonthLastDay = new Date(prevY, prevM, 0).getDate();
+      filtered = filtered.filter((r) => {
+        const rDate = r.date || '';
+        return rDate >= `${prevY}-${prevM}-01` && rDate <= `${prevY}-${prevM}-${lastMonthLastDay}`;
+      });
+    }
+  }
+  
+  rows = filtered;
 }
 
 async function fetchTrendRows() {
@@ -1812,7 +2241,7 @@ function renderAnalysis() {
   const stats = analysisStats();
   const month = $('#month').value || currentMonth();
   $('#analysisMonth').textContent = monthTitle(month);
-  $('#pageSub').textContent = monthTitle(month) + ' · Personal finance overview';
+  $('#pageSub').textContent = monthTitle(month) + ' Â· Personal finance overview';
 
   const savedEl = $('#insSaved');
   savedEl.textContent = (stats.saved < 0 ? '-' : '') + money(stats.saved);
@@ -1826,6 +2255,9 @@ function renderAnalysis() {
   const topEl = $('#insTop');
   topEl.textContent = stats.topName;
   topEl.title = stats.topName === '-' ? '' : stats.topName + ' - ' + money(stats.topAmount);
+
+  // Generate and display financial insights
+  generateInsights();
 
   renderTrendChart();
 }
@@ -1946,8 +2378,8 @@ function renderAssets() {
     const value = units * now;
     const gain = value - invested;
     const gainRate = invested > 0 ? (gain / invested) * 100 : 0;
-    const symbol = a.symbol ? esc(a.symbol) + ' · ' : '';
-    const note = a.note ? ' · ' + esc(a.note) : '';
+    const symbol = a.symbol ? esc(a.symbol) + ' Â· ' : '';
+    const note = a.note ? ' Â· ' + esc(a.note) : '';
     const gainPct = invested > 0 ? ' <small>(' + (gain >= 0 ? '+' : '') + gainRate.toFixed(1) + '%)</small>' : '';
     return `<div class="asset-row">
       <div class="asset-badge ${esc(kind)}">${glyph}</div>
@@ -1960,7 +2392,7 @@ function renderAssets() {
         <div class="asset-num"><span>Value</span><b>${esc(money(value))}</b></div>
         <div class="asset-num"><span>Gain / loss</span><b class="${gain < 0 ? 'negative' : (gain > 0 ? 'positive' : '')}">${gain < 0 ? '-' : ''}${esc(money(gain))}${gainPct}</b></div>
       </div>
-      <button class="del" data-asset-del="${esc(a.id)}" title="Delete holding" aria-label="Delete holding">✕</button>
+      <button class="del" data-asset-del="${esc(a.id)}" title="Delete holding" aria-label="Delete holding">âœ•</button>
     </div>`;
   }).join('');
 }
@@ -1969,7 +2401,7 @@ function renderList() {
   const box = $('#list');  if (!rows.length) {
     box.innerHTML = `<div class="empty">
       <strong>Nothing here yet</strong>
-      Add your first transaction above — it saves instantly.
+      Add your first transaction above â€” it saves instantly.
     </div>`;
     return;
   }
@@ -1992,15 +2424,15 @@ function renderList() {
       const isIncome = r.type === 'income';
       const note = r.note ? `<div class="note">${esc(r.note)}</div>` : '';
       return `<div class="tx ${isIncome ? 'income' : 'expense'}">
-        <div class="av">${isIncome ? '↓' : '↑'}</div>
+        <div class="av">${isIncome ? 'â†“' : 'â†‘'}</div>
         <div class="mid">
           <div class="cat">${esc(normCategory(r.category || 'Uncategorised'))}</div>
           ${note}
         </div>
         <div class="right">
-          <div class="amount">${isIncome ? '+' : '−'}${esc(money(r.amount))}</div>
+          <div class="amount">${isIncome ? '+' : 'âˆ’'}${esc(money(r.amount))}</div>
         </div>
-        <button class="del" data-del="${esc(r.id)}" title="Delete" aria-label="Delete">✕</button>
+        <button class="del" data-del="${esc(r.id)}" title="Delete" aria-label="Delete">âœ•</button>
       </div>`;
     }).join('');
     return `<div class="day"><div class="day-head">${esc(fmtDay(date))}</div>${items}</div>`;
@@ -2031,7 +2463,7 @@ function updateModeUI() {
     acct.title = signedIn ? 'Signed in - account settings' : 'Account and sign in';
     acct.setAttribute('aria-label', acct.title);
   }
-  $('#modePill').textContent = isCloud() ? (session ? 'Cloud' : 'Cloud · signed out') : 'Device';
+  $('#modePill').textContent = isCloud() ? (session ? 'Cloud' : 'Cloud Â· signed out') : 'Device';
   document.body.classList.toggle('locked', needsLogin());
   $('#gate').classList.toggle('show', needsLogin());
   $('#submitBtn').disabled = !canWrite();
@@ -2563,7 +2995,7 @@ $('#modeCloud').addEventListener('click', () => {
 $('#saveSettings').addEventListener('click', async () => {
   cfg.url = ($('#sbUrl').value || '').trim();
   cfg.key = ($('#sbKey').value || '').trim();
-  currency = ($('#currencyInput').value || '₹').trim() || '₹';
+  currency = ($('#currencyInput').value || 'â‚¹').trim() || 'â‚¹';
   localStorage.setItem(KEY.currency, currency);
   save(KEY.cfg, cfg);
 
@@ -2574,7 +3006,7 @@ $('#saveSettings').addEventListener('click', async () => {
   }
   dlg.close();
   await refresh();
-  toast(isCloud() ? (session ? 'Cloud connected' : 'Cloud mode — sign in to sync') : 'Using this device');
+  toast(isCloud() ? (session ? 'Cloud connected' : 'Cloud mode â€” sign in to sync') : 'Using this device');
 });
 
 async function doAuth(kind) {
@@ -2585,7 +3017,7 @@ async function doAuth(kind) {
   if (!cfg.url || !cfg.key) { status.className = 'status err'; status.textContent = 'Add your Supabase URL + key in settings first.'; return; }
 
   status.className = 'status';
-  status.textContent = kind === 'signin' ? 'Signing in…' : 'Creating account…';
+  status.textContent = kind === 'signin' ? 'Signing inâ€¦' : 'Creating accountâ€¦';
   try {
     if (kind === 'signin') {
       await signIn(email, pass);
@@ -2679,7 +3111,7 @@ $('#clearLocal').addEventListener('click', () => {
     warnEl.style.fontWeight = '500';
     warnEl.style.lineHeight = '1.5';
     warnEl.style.borderBottom = '1px solid var(--line)';
-    warnEl.innerHTML = '⚠️ <strong>Supabase Key Warning</strong>: The configured key format does not match the standard Supabase anon key pattern (expected: starts with "eyJhbGciOi..."). Keys beginning with "sb_secret_" typically indicate a service_role key, which must NEVER be used in browser applications. Your app may not function correctly. <a href="javascript:void(0)" id="dismissKeyWarning" style="color:var(--accent);text-decoration:underline;margin-left:8px;">Dismiss warning</a>.';
+    warnEl.innerHTML = 'âš ï¸ <strong>Supabase Key Warning</strong>: The configured key format does not match the standard Supabase anon key pattern (expected: starts with "eyJhbGciOi..."). Keys beginning with "sb_secret_" typically indicate a service_role key, which must NEVER be used in browser applications. Your app may not function correctly. <a href="javascript:void(0)" id="dismissKeyWarning" style="color:var(--accent);text-decoration:underline;margin-left:8px;">Dismiss warning</a>.';
     document.body.insertBefore(warnEl, document.body.firstChild);
 
     // Add dismiss handler
@@ -2715,7 +3147,7 @@ $('#month').addEventListener('change', () => {
 });
 
 /* basic PWA: cache the shell so Add-to-Home-Screen feels instant
-   (service workers only run on https:// or localhost — ignored on file://) */
+   (service workers only run on https:// or localhost â€” ignored on file://) */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -2724,3 +3156,5 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 </script>
 </body>
 </html>
+
+
