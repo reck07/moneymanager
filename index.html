@@ -7,7 +7,7 @@
 <meta name="author" content="Money Tracker">
 <meta name="theme-color" content="#E21C21">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mt.theme.v2')==='haulix'?'haulix':'light'}catch{}</script>
-<title>Money Tracker Â· Dashboard</title>
+<title>Money Tracker · Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- favicons for professional website support -->
-</style>
+<style>
   :root{
     --bg:#09060D;
     --bg-elev:#100A15;
@@ -377,7 +377,7 @@
     content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:7px;
     background:var(--accent-soft);font-size:15px;line-height:1;
   }
-  .asset-add[open] summary::before{content:"âˆ’"}
+  .asset-add[open] summary::before{content:"−"}
   .asset-add form{padding:0 14px 14px}
   .asset-add form .submit{margin-top:10px}
   .asset-list{display:flex;flex-direction:column;gap:8px}
@@ -993,7 +993,7 @@
     <span class="brand-mark" aria-hidden="true">M</span>
     <span class="brand-copy">
       <span class="name">Money Tracker</span>
-      <span class="tagline">Track Â· Save Â· Grow</span>
+      <span class="tagline">Track · Save · Grow</span>
     </span>
   </a>
   <nav class="topnav" aria-label="Main navigation">
@@ -1019,7 +1019,7 @@
       <p id="pageSub">Track every rupee. See where it goes. Build what comes next.</p>
       <div class="head-chips">
         <span class="chip" id="headEntries">0 entries</span>
-        <span class="chip accent" id="headSaved">Saved â€”</span>
+        <span class="chip accent" id="headSaved">Saved —</span>
       </div>
     </div>
   </div>
@@ -1027,10 +1027,10 @@
 
 <main>
   <div class="monthbar">
-    <button class="nav" id="prevMonth" aria-label="Previous month">â€¹</button>
+    <button class="nav" id="prevMonth" aria-label="Previous month">‹</button>
     <input type="month" id="month">
-    <button class="nav" id="nextMonth" aria-label="Next month">â€º</button>
-    <button class="btn primary" id="exportBtn" title="Download this month as Excel">â¬‡ Excel</button>
+    <button class="nav" id="nextMonth" aria-label="Next month">›</button>
+    <button class="btn primary" id="exportBtn" title="Download this month as Excel">⬇ Excel</button>
   </div>
 
   <div class="gate" id="gate">
@@ -1038,7 +1038,7 @@
     <p>Your data is in the cloud, so you need to sign in on this device.</p>
     <div class="grid">
       <label class="field"><span>Email</span><input class="input" id="gateEmail" type="email" autocomplete="username" placeholder="you@example.com"></label>
-      <label class="field"><span>Password</span><input class="input" id="gatePass" type="password" autocomplete="current-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"></label>
+      <label class="field"><span>Password</span><input class="input" id="gatePass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
     </div>
     <div class="row">
       <button class="btn primary" id="gateSignIn">Sign in</button>
@@ -1050,19 +1050,19 @@
   <section class="summary">
     <div class="stat income">
       <div class="label">Income</div>
-      <div class="value" id="sumIncome">â€”</div>
+      <div class="value" id="sumIncome">—</div>
     </div>
     <div class="stat expense">
       <div class="label">Expense</div>
-      <div class="value" id="sumExpense">â€”</div>
+      <div class="value" id="sumExpense">—</div>
     </div>
     <div class="stat balance">
       <div class="label">Saved</div>
-      <div class="value" id="sumBalance">â€”</div>
+      <div class="value" id="sumBalance">—</div>
     </div>
     <div class="stat assets">
       <div class="label">Assets</div>
-      <div class="value" id="sumAssets">â€”</div>
+      <div class="value" id="sumAssets">—</div>
     </div>
   </section>
 
@@ -1087,7 +1087,7 @@
   <section class="card" id="addCard">
     <h2>Add transaction</h2>
     <div class="seg" id="typeSeg">
-      <button type="button" data-type="expense" data-active="1">âˆ’ Expense</button>
+      <button type="button" data-type="expense" data-active="1">− Expense</button>
       <button type="button" data-type="income" data-active="0">+ Income</button>
     </div>
     <form id="txForm" autocomplete="off">
@@ -1095,7 +1095,7 @@
         <label class="field"><span>Date</span><input class="input" id="fDate" type="date" required></label>
         <label class="field"><span>Amount</span><input class="input" id="fAmount" type="number" min="0.01" max="9999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
         <label class="field full"><span>Category</span>
-          <input class="input" id="fCategory" list="catList" placeholder="Food, Rent, Salaryâ€¦" required maxlength="40">
+          <input class="input" id="fCategory" list="catList" placeholder="Food, Rent, Salary…" required maxlength="40">
           <datalist id="catList"></datalist>
         </label>
         <label class="field full"><span>Note <em style="font-style:normal;color:#7F8794">(optional)</em></span>
@@ -1163,14 +1163,14 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">Money Tracker</div>
-    <div class="footer-note">Track Â· Save Â· Grow</div>
+    <div class="footer-note">Track · Save · Grow</div>
   </div>
 </footer>
 
 <dialog id="settings">
   <div class="dlg-head">
     <h3>Settings</h3>
-    <button class="icon-btn" id="closeSettings" aria-label="Close">âœ•</button>
+    <button class="icon-btn" id="closeSettings" aria-label="Close">✕</button>
   </div>
   <div class="dlg-body">
     <div class="mode">
@@ -1187,16 +1187,16 @@
         <input class="input" id="sbUrl" placeholder="https://abcd1234.supabase.co">
       </label>
       <label class="field" style="margin-top:10px"><span>Anon public key</span>
-        <input class="input" id="sbKey" placeholder="eyJhbGciOiâ€¦">
+        <input class="input" id="sbKey" placeholder="eyJhbGciOi…">
       </label>
-      <p class="hint">Supabase â†’ Project Settings â†’ API. Use the <code>anon</code> key, never the <code>service_role</code> key. Run <code>supabase-schema.sql</code> in the SQL editor first.</p>
+      <p class="hint">Supabase → Project Settings → API. Use the <code>anon</code> key, never the <code>service_role</code> key. Run <code>supabase-schema.sql</code> in the SQL editor first.</p>
       <div class="status" id="cloudStatus"></div>
     </div>
 
     <div class="sep"></div>
 
     <label class="field"><span>Currency symbol</span>
-      <input class="input" id="currencyInput" maxlength="4" placeholder="â‚¹">
+      <input class="input" id="currencyInput" maxlength="4" placeholder="₹">
     </label>
 
     <div class="sep"></div>
@@ -1234,10 +1234,10 @@
 
 <script>
 /* =========================================================================
-   Money Tracker â€” single file app
+   Money Tracker — single file app
    Two storage modes:
-     1. "local"  â†’ browser localStorage (works instantly, no setup)
-     2. "cloud"  â†’ Supabase (auth + Postgres, syncs across devices)
+     1. "local"  → browser localStorage (works instantly, no setup)
+     2. "cloud"  → Supabase (auth + Postgres, syncs across devices)
    ========================================================================= */
 
 const $  = (s, r = document) => r.querySelector(s);
@@ -1294,7 +1294,7 @@ let cfg = {
   key: savedCfg?.key || BUILT_IN.key
 };
 let session  = load(KEY.session, null);
-let currency = localStorage.getItem(KEY.currency) || 'â‚¹';
+let currency = localStorage.getItem(KEY.currency) || '₹';
 let privacy  = localStorage.getItem(KEY.privacy) === '1';
 let theme    = document.documentElement.dataset.theme === 'haulix' ? 'haulix' : 'light';
 
@@ -1377,9 +1377,9 @@ function summarize(list) {
   const todayExpense = todayList.filter((r) => r.type === 'expense').reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
   
   // Weekly calculations
-  const today = new Date();
-  const weekStart = new Date(today);
-  weekStart.setDate(today.getDate() - today.getDay()); // Start of week (Sunday)
+  const now = new Date();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay()); // Start of week (Sunday)
   weekStart.setHours(0, 0, 0, 0);
   const weekStartStr = `${weekStart.getFullYear()}-${String(weekStart.getMonth() + 1).padStart(2, '0')}-${String(weekStart.getDate()).padStart(2, '0')}`;
   const weekList = list.filter((r) => (r.date || '').slice(0, 7) >= weekStartStr.slice(0, 7) && (r.date || '').slice(0, 7) <= todayISO().slice(0, 7));
@@ -1437,20 +1437,23 @@ function analysisStats() {
    */
 function generateInsights() {
   const list = rows;
+  // Insights collected for this render (previously undefined, which threw a
+  // ReferenceError from renderAll() whenever there were 2+ transactions)
+  const insights = [];
   
   // Check for minimum data requirement
   if (list.length < 2) {
-    toast('Add more transactions to enable financial insights');
+    renderInsights(insights);
     return;
   }
   
   // 1. Compare current month with previous month
-  const currentMonth = $('#month').value || currentMonth();
-  const [cy, cm] = currentMonth.split('-').map(Number);
-  const prevMonth = `${cy}-${String(cm === 1 ? 12 : cy - 1).padStart(2, '0')}-${cm === 1 ? '12' : String(cm - 1).padStart(2, '0')}`;
+  const monthKey = $('#month').value || currentMonth();
+  const [cy, cm] = monthKey.split('-').map(Number);
+  const prevMonth = `${cm === 1 ? cy - 1 : cy}-${String(cm === 1 ? 12 : cm - 1).padStart(2, '0')}`;
   
-  const currentIncome = list.filter((r) => r.type === 'income' && (r.date || '').slice(0, 7) === currentMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-  const currentExpense = list.filter((r) => r.type === 'expense' && (r.date || '').slice(0, 7) === currentMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const currentIncome = list.filter((r) => r.type === 'income' && (r.date || '').slice(0, 7) === monthKey).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+  const currentExpense = list.filter((r) => r.type === 'expense' && (r.date || '').slice(0, 7) === monthKey).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
   
   const prevIncome = list.filter((r) => r.type === 'income' && (r.date || '').slice(0, 7) === prevMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
   const prevExpense = list.filter((r) => r.type === 'expense' && (r.date || '').slice(0, 7) === prevMonth).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
@@ -1486,7 +1489,7 @@ function generateInsights() {
         'salary': 'Income'
       };
       const categoryName = categoryNames[topCategory[0]] || topCategory[0].replace(/_/g, ' ');
-      toast(`Your highest spending is in ${categoryName} (â‚¹${topCategory[1].toFixed(0)})`);
+      toast(`Your highest spending is in ${categoryName} (₹${topCategory[1].toFixed(0)})`);
     }
   }
   
@@ -1690,11 +1693,6 @@ function hideLoadingToast() {
   // toast is auto-dismissing, no explicit hide needed
 }
 
-const localAll  = () => load(KEY.tx, []);
-const localSave = (list) => save(KEY.tx, list);
-const localAssets = () => load(KEY.assets, []);
-const localSaveAssets = (list) => save(KEY.assets, list);
-
 /* ---------------- storage: supabase ---------------- */
 
 const apiBase = () => (cfg.url || '').replace(/\/+$/, '');
@@ -1790,7 +1788,7 @@ async function signIn(email, password) {
   if (!email || !password) { status.className = 'status err'; status.textContent = 'Enter email and password.'; recordAuthAttempt(false); return; }
   
   status.className = 'status';
-  status.textContent = 'Signing inâ€¦';
+  status.textContent = 'Signing in…';
   try {
     if (cfg.mode !== 'cloud' || !cfg.url || !cfg.key) {
       status.className = 'status err';
@@ -1823,7 +1821,7 @@ async function signUp(email, password) {
   if (!email || !password) { status.className = 'status err'; status.textContent = 'Enter email and password.'; recordAuthAttempt(false); return; }
   
   status.className = 'status';
-  status.textContent = 'Creating accountâ€¦';
+  status.textContent = 'Creating account…';
   try {
     const signedIn = await authRequest('/auth/v1/signup', { email, password });
     if (!signedIn) {
@@ -1923,17 +1921,6 @@ let filterMinAmount = 0;
 let filterMaxAmount = 9999999999.99;
 let filterSearch = '';
 
-/* ---------------- storage: local ---------------- */
-
-const localAll  = () => load(KEY.tx, []);
-const localSave = (list) => save(KEY.tx, list);
-const localAssets = () => load(KEY.assets, []);
-const localSaveAssets = (list) => save(KEY.assets, list);
-
-/* ---------------- storage: supabase ---------------- */
-
-const apiBase = () => (cfg.url || '').replace(/\/+$/, '');
-
 /* ---------------- helpers: build query string ---------------- */
 
 function buildQueryString() {
@@ -2001,7 +1988,7 @@ function buildQueryString() {
   if (filterSearch && filterSearch.trim()) {
     qs += `${
       '&'
-    }note=*${filterSearch}*';  // Simplified search - Supabase may not support this natively
+    }note=*${filterSearch}*`;  // Simplified search - Supabase may not support this natively
     // For now, we'll do client-side filtering for search
   }
   
@@ -2016,10 +2003,6 @@ function filterMonthEnd() {
   const [y, m] = filterDate.split('-');
   return `${y}-${m}-${new Date(y, m, 0).getDate()}`;
 }
-
-/* ---------------- storage: supabase ---------------- */
-
-const apiBase = () => (cfg.url || '').replace(/\/+$/, '');
 
 async function fetchRows() {
   if (needsLogin()) { rows = []; return; }
@@ -2241,7 +2224,7 @@ function renderAnalysis() {
   const stats = analysisStats();
   const month = $('#month').value || currentMonth();
   $('#analysisMonth').textContent = monthTitle(month);
-  $('#pageSub').textContent = monthTitle(month) + ' Â· Personal finance overview';
+  $('#pageSub').textContent = monthTitle(month) + ' · Personal finance overview';
 
   const savedEl = $('#insSaved');
   savedEl.textContent = (stats.saved < 0 ? '-' : '') + money(stats.saved);
@@ -2378,8 +2361,8 @@ function renderAssets() {
     const value = units * now;
     const gain = value - invested;
     const gainRate = invested > 0 ? (gain / invested) * 100 : 0;
-    const symbol = a.symbol ? esc(a.symbol) + ' Â· ' : '';
-    const note = a.note ? ' Â· ' + esc(a.note) : '';
+    const symbol = a.symbol ? esc(a.symbol) + ' · ' : '';
+    const note = a.note ? ' · ' + esc(a.note) : '';
     const gainPct = invested > 0 ? ' <small>(' + (gain >= 0 ? '+' : '') + gainRate.toFixed(1) + '%)</small>' : '';
     return `<div class="asset-row">
       <div class="asset-badge ${esc(kind)}">${glyph}</div>
@@ -2392,7 +2375,7 @@ function renderAssets() {
         <div class="asset-num"><span>Value</span><b>${esc(money(value))}</b></div>
         <div class="asset-num"><span>Gain / loss</span><b class="${gain < 0 ? 'negative' : (gain > 0 ? 'positive' : '')}">${gain < 0 ? '-' : ''}${esc(money(gain))}${gainPct}</b></div>
       </div>
-      <button class="del" data-asset-del="${esc(a.id)}" title="Delete holding" aria-label="Delete holding">âœ•</button>
+      <button class="del" data-asset-del="${esc(a.id)}" title="Delete holding" aria-label="Delete holding">✕</button>
     </div>`;
   }).join('');
 }
@@ -2401,7 +2384,7 @@ function renderList() {
   const box = $('#list');  if (!rows.length) {
     box.innerHTML = `<div class="empty">
       <strong>Nothing here yet</strong>
-      Add your first transaction above â€” it saves instantly.
+      Add your first transaction above — it saves instantly.
     </div>`;
     return;
   }
@@ -2424,15 +2407,15 @@ function renderList() {
       const isIncome = r.type === 'income';
       const note = r.note ? `<div class="note">${esc(r.note)}</div>` : '';
       return `<div class="tx ${isIncome ? 'income' : 'expense'}">
-        <div class="av">${isIncome ? 'â†“' : 'â†‘'}</div>
+        <div class="av">${isIncome ? '↓' : '↑'}</div>
         <div class="mid">
           <div class="cat">${esc(normCategory(r.category || 'Uncategorised'))}</div>
           ${note}
         </div>
         <div class="right">
-          <div class="amount">${isIncome ? '+' : 'âˆ’'}${esc(money(r.amount))}</div>
+          <div class="amount">${isIncome ? '+' : '−'}${esc(money(r.amount))}</div>
         </div>
-        <button class="del" data-del="${esc(r.id)}" title="Delete" aria-label="Delete">âœ•</button>
+        <button class="del" data-del="${esc(r.id)}" title="Delete" aria-label="Delete">✕</button>
       </div>`;
     }).join('');
     return `<div class="day"><div class="day-head">${esc(fmtDay(date))}</div>${items}</div>`;
@@ -2463,7 +2446,7 @@ function updateModeUI() {
     acct.title = signedIn ? 'Signed in - account settings' : 'Account and sign in';
     acct.setAttribute('aria-label', acct.title);
   }
-  $('#modePill').textContent = isCloud() ? (session ? 'Cloud' : 'Cloud Â· signed out') : 'Device';
+  $('#modePill').textContent = isCloud() ? (session ? 'Cloud' : 'Cloud · signed out') : 'Device';
   document.body.classList.toggle('locked', needsLogin());
   $('#gate').classList.toggle('show', needsLogin());
   $('#submitBtn').disabled = !canWrite();
@@ -2995,7 +2978,7 @@ $('#modeCloud').addEventListener('click', () => {
 $('#saveSettings').addEventListener('click', async () => {
   cfg.url = ($('#sbUrl').value || '').trim();
   cfg.key = ($('#sbKey').value || '').trim();
-  currency = ($('#currencyInput').value || 'â‚¹').trim() || 'â‚¹';
+  currency = ($('#currencyInput').value || '₹').trim() || '₹';
   localStorage.setItem(KEY.currency, currency);
   save(KEY.cfg, cfg);
 
@@ -3006,7 +2989,7 @@ $('#saveSettings').addEventListener('click', async () => {
   }
   dlg.close();
   await refresh();
-  toast(isCloud() ? (session ? 'Cloud connected' : 'Cloud mode â€” sign in to sync') : 'Using this device');
+  toast(isCloud() ? (session ? 'Cloud connected' : 'Cloud mode — sign in to sync') : 'Using this device');
 });
 
 async function doAuth(kind) {
@@ -3017,7 +3000,7 @@ async function doAuth(kind) {
   if (!cfg.url || !cfg.key) { status.className = 'status err'; status.textContent = 'Add your Supabase URL + key in settings first.'; return; }
 
   status.className = 'status';
-  status.textContent = kind === 'signin' ? 'Signing inâ€¦' : 'Creating accountâ€¦';
+  status.textContent = kind === 'signin' ? 'Signing in…' : 'Creating account…';
   try {
     if (kind === 'signin') {
       await signIn(email, pass);
@@ -3111,7 +3094,7 @@ $('#clearLocal').addEventListener('click', () => {
     warnEl.style.fontWeight = '500';
     warnEl.style.lineHeight = '1.5';
     warnEl.style.borderBottom = '1px solid var(--line)';
-    warnEl.innerHTML = 'âš ï¸ <strong>Supabase Key Warning</strong>: The configured key format does not match the standard Supabase anon key pattern (expected: starts with "eyJhbGciOi..."). Keys beginning with "sb_secret_" typically indicate a service_role key, which must NEVER be used in browser applications. Your app may not function correctly. <a href="javascript:void(0)" id="dismissKeyWarning" style="color:var(--accent);text-decoration:underline;margin-left:8px;">Dismiss warning</a>.';
+    warnEl.innerHTML = '⚠️ <strong>Supabase Key Warning</strong>: The configured key format does not match the standard Supabase anon key pattern (expected: starts with "eyJhbGciOi..."). Keys beginning with "sb_secret_" typically indicate a service_role key, which must NEVER be used in browser applications. Your app may not function correctly. <a href="javascript:void(0)" id="dismissKeyWarning" style="color:var(--accent);text-decoration:underline;margin-left:8px;">Dismiss warning</a>.';
     document.body.insertBefore(warnEl, document.body.firstChild);
 
     // Add dismiss handler
@@ -3147,7 +3130,7 @@ $('#month').addEventListener('change', () => {
 });
 
 /* basic PWA: cache the shell so Add-to-Home-Screen feels instant
-   (service workers only run on https:// or localhost â€” ignored on file://) */
+   (service workers only run on https:// or localhost — ignored on file://) */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
