@@ -1,114 +1,83 @@
 # Money Tracker
 
-A single-page monthly income, expense and asset tracker. It runs in the browser,
-stores data in Supabase when signed in, and can also work entirely on-device for
-a no-setup demo.
+A single-page monthly income, expense and asset tracker. The site is static
+(one `index.html`) and uses **AWS** for login and storage:
+
+- **Login:** Amazon Cognito User Pool (email + password, email verification code, password reset)
+- **Database:** Amazon DynamoDB, two tables (transactions, assets)
+- **API:** API Gateway HTTP API + AWS Lambda, protected by a Cognito JWT authorizer
+
+Signing in is required on every device. There is no offline/local-only mode.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole app: screens, styles and logic |
-| `supabase-schema.sql` | Creates the `transactions` and `assets` tables with owner-only RLS |
+| `index.html` | The whole front end: screens, styles and logic |
+| `backend/template.yaml` | AWS SAM template: API Gateway + Lambda + DynamoDB + Cognito JWT authorizer |
+| `backend/lambda/handler.py` | Lambda function that reads/writes the tables for the signed-in user |
+| `backend/test_handler.py` | Local unit tests for the Lambda (no AWS needed) |
+| `backend/README.md` | Step-by-step AWS setup guide and API contract |
 | `manifest.json` | PWA metadata for Add to Home Screen |
 | `sw.js` | Offline app-shell cache |
 | `icon-*.png`, `apple-touch-icon.png` | App icons |
 
-## 1. Try it locally
+## 1. Set up AWS
+
+Follow **`backend/README.md`**. In short:
+
+1. Create (or reuse) a **Cognito User Pool** with an **App Client** that has no
+   client secret and allows `ALLOW_USER_PASSWORD_AUTH` and `ALLOW_REFRESH_TOKEN_AUTH`.
+2. Deploy `backend/template.yaml` with the AWS SAM CLI, passing your
+   `UserPoolId` and `AppClientId`. The stack outputs the `ApiUrl` to use.
+3. Put the four values (Region, User Pool ID, App Client ID, API URL) into
+   `BUILT_IN` in `index.html`, or enter them once in the app's **Settings** dialog.
+
+## 2. Try it locally
 
 ```powershell
-cd "D:\New folder"
+cd "D:\New folder (2)\moneymanager"
 python -m http.server 8080
 ```
 
-Open <http://127.0.0.1:8080>.
+Open <http://127.0.0.1:8080>, create an account, confirm the email code, sign in,
+add a transaction and refresh the page.
 
-It starts in **This device** mode, so you can add transactions, use the demo
-rows, view the chart and download Excel without any setup.
+## 3. Deploy
 
-## 2. Connect Supabase
+Deploy `index.html` plus the icons, `manifest.json` and `sw.js` to any static host
+(Netlify, Vercel, S3 + CloudFront, AWS Amplify Hosting). No build step is needed.
+No Supabase project or SQL file is used any more.
 
-1. Create a project at <https://supabase.com>.
-2. Open **SQL Editor**, paste the contents of `supabase-schema.sql`, and run it.
-3. Go to **Project Settings → API** and copy:
-   - Project URL
-   - `anon` public key
-4. In the app, tap the **account icon** (person) or the gear icon in the top bar.
-5. Choose **Supabase cloud**, paste both values, and press **Save**.
-6. Sign in, or create an account.
-
-In cloud mode the app stays locked until you sign in. The account icon turns green
-when a session is active.
-
-For a deployment where every device shares the same configuration, you can
-also paste the URL and anon key into the `BUILT_IN` object near the top of the
-`<script>` in `index.html`. Then deploy. Leave the in-app Settings as they are;
-the built-in values are used when no saved configuration exists.
-
-If email confirmation is enabled in Supabase, confirm the email before signing
-in. If it is disabled, the app signs you in immediately.
-
-Never put the `service_role` key in this file. Only the `anon` key belongs in a
-browser app.
-
-## 3. Daily use
+## 4. Daily use
 
 - Choose a month with the arrows or the month picker.
 - Add income or expenses with the form.
 - Delete an entry with its ✕ button.
-- Add stocks, mutual funds and other assets under **Investments & assets**. The
-  app calculates invested amount, current value and gain/loss automatically.
-- Download the selected month as a real `.xlsx` file. The workbook includes
-  transactions, a summary, category totals, a 6-month trend and the asset list.
-- Settings → currency symbol changes the display symbol.
-- Use the sun/moon button in the top bar to switch between the white **Signal**
-  theme and the dark **Charcoal** theme. Both use the same flat red/charcoal
-  visual system.
-
-The monthly totals are calculated from the rows for the selected month. Nothing
-is reset or deleted at the end of the month, so past months stay intact.
-
-## 4. Deploy
-
-### Netlify
-
-Drag this folder into <https://app.netlify.com/drop>. The `index.html` is the
-entry point.
-
-### Vercel
-
-```powershell
-cd "D:\New folder"
-npx vercel
-```
-
-Choose the current directory as the project root. No build step is needed.
+- Add stocks, mutual funds and other assets under **Investments & assets**.
+- Download the selected month as a real `.xlsx` file.
+- Settings → currency symbol changes the display symbol; the sun/moon button
+  switches themes; the eye button blurs all amounts.
 
 ## 5. Security and privacy
 
-- Category and note text is HTML-escaped before it is shown, so typed markup is
-  displayed as plain text instead of running as code (XSS protection).
-- Cloud sessions sign out automatically after 10 minutes without keyboard,
-  pointer, touch or scroll activity. The screen rows are cleared on logout.
-- The eye button in the top bar blurs every amount and total. The setting is
-  remembered on that device.
-- Categories are limited to 40 characters, notes to 200 characters, and amounts
-  must be positive and within the database limit. Dates are validated. Asset
-  names are limited to 60 characters and symbols to 20 characters.
-- Delete asks for confirmation first, for transactions and asset holdings.
-- Only the Supabase `anon` key belongs in the browser. Never use
-  `service_role`.
+- Login is handled by Amazon Cognito; the browser never stores a password.
+- Every API request carries the Cognito ID token and API Gateway verifies it.
+  The Lambda uses only the token's `sub` claim as the user id, so one user cannot
+  read or change another user's rows.
+- The browser only holds public identifiers (region, User Pool ID, App Client ID,
+  API URL). Never put AWS secret keys or a Cognito App Client secret in `index.html`.
+- Cloud sessions sign out automatically after 10 minutes without activity.
+- Category and note text is HTML-escaped before display.
+- Input limits: categories 40 chars, notes 200 chars, asset names 60 chars,
+  symbols 20 chars; amounts must be positive and within the database limit.
+- Delete asks for confirmation first.
 
 ## 6. Notes
 
-- In local mode, transactions and assets are stored in this browser's
-  `localStorage`.
-- In cloud mode, Row Level Security means a logged-in user can only read and
-  change their own transactions and assets.
-- The Excel file is generated entirely in the browser.
-- The service worker only runs on `https://` or `localhost`.
-- The interface uses a flat red (`#E21C21`), charcoal (`#42484D`) and white
-  palette with sharp corners, Raleway uppercase headings and no background
-  photography or glass effects. The same system is used in both themes.
-- The Raleway webfont is loaded from Google Fonts. If the app must work fully
-  offline with zero third-party requests, self-host the font files instead.
+- **Old Supabase data does not move automatically.** Rows/users in the old
+  Supabase project stay there. Download anything you need before switching.
+- Old rows saved in this browser's localStorage (`mt.tx.v1`) are not uploaded
+  automatically either. Use the Excel button on the old version first if needed.
+- The service worker only runs on `https://`, `localhost` or `127.0.0.1`.
+- The Raleway webfont is loaded from Google Fonts.

@@ -1,5 +1,5 @@
 /* Money Tracker service worker: app-shell cache for offline use. */
-const CACHE = 'money-tracker-v10';
+const CACHE = 'money-tracker-v11';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Money Tracker backend: API Gateway HTTP API + Lambda + two DynamoDB tables,
+  protected by an existing Amazon Cognito User Pool JWT authorizer.
+
+Parameters:
+  UserPoolId:
+    Type: String
+    Description: Existing Cognito User Pool ID (for example ap-south-1_AbCdEfGhI)
+  AppClientId:
+    Type: String
+    Description: Cognito App Client ID used by the web app (the JWT audience)
+  StageName:
+    Type: String
+    Default: prod
+    AllowedPattern: '[A-Za-z0-9_-]+'
+    Description: API Gateway stage name (part of the API URL)
+  TablePrefix:
+    Type: String
+    Default: MoneyTracker
+    AllowedPattern: '[A-Za-z0-9_]+'
+    Description: Prefix for the two DynamoDB table names
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+
+Resources:
+
+  TransactionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${TablePrefix}Transactions'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+  AssetsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${TablePrefix}Assets'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${TablePrefix}Api'
+      CodeUri: lambda/
+      Handler: handler.handler
+      Environment:
+        Variables:
+          TX_TABLE: !Ref TransactionsTable
+          ASSETS_TABLE: !Ref AssetsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TransactionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AssetsTable
+      Events:
+        GetTransactions:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /transactions
+            Method: GET
+            Auth:
+              Authorizer: CognitoJwt
+        PostTransaction:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /transactions
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwt
+        DeleteTransaction:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /transactions/{id}
+            Method: DELETE
+            Auth:
+              Authorizer: CognitoJwt
+        GetAssets:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /assets
+            Method: GET
+            Auth:
+              Authorizer: CognitoJwt
+        PostAsset:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /assets
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwt
+        DeleteAsset:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MoneyApi
+            Path: /assets/{id}
+            Method: DELETE
+            Auth:
+              Authorizer: CognitoJwt
+
+  MoneyApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: !Ref StageName
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowHeaders:
+          - authorization
+          - content-type
+        AllowMethods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+      Auth:
+        DefaultAuthorizer: CognitoJwt
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              # Deploy this stack in the same AWS region as the Cognito User Pool.
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPoolId}'
+              audience:
+                - !Ref AppClientId
+
+Outputs:
+  ApiUrl:
+    Description: Paste this into BUILT_IN.apiUrl in index.html (no trailing slash)
+    Value: !Sub 'https://${MoneyApi}.execute-api.${AWS::Region}.amazonaws.com/${StageName}'
+  TransactionsTableName:
+    Description: DynamoDB table for transactions
+    Value: !Ref TransactionsTable
+  AssetsTableName:
+    Description: DynamoDB table for assets
+    Value: !Ref AssetsTable
+  LambdaFunctionName:
+    Description: API Lambda function
+    Value: !Ref ApiFunction
