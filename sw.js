@@ -1,6 +1,6 @@
 /* Money Tracker service worker: app-shell cache for offline use. */
-const CACHE = 'money-tracker-v11';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'money-tracker-v12';
+const SHELL = ['./', './index.html', './aws-bridge.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -21,6 +21,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Backend config is generated per deployment: always fetch it fresh from
+  // the network so a redeploy never pairs new code with stale AWS settings.
+  if (url.pathname.endsWith('/amplify_outputs.json')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

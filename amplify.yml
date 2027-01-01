@@ -1,0 +1,23 @@
+# AWS Amplify Hosting build spec (Gen 2 fullstack).
+# Amplify runs the backend phase first: it deploys/updates the Cognito User
+# Pool and AppSync/DynamoDB API for this branch and writes amplify_outputs.json.
+# The frontend phase then bundles the app into dist/ and publishes it.
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - npm ci
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Amplify generated files (created by `ampx sandbox` / Amplify Hosting build)
+amplify_outputs.json
+amplify_outputs.*.json
+.amplify/
+amplify/.amplify/
+amplify/artifacts/
+amplify/backend/
+
+# Test output
+tests/.tmp/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

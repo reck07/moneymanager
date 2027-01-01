@@ -1,0 +1,22 @@
+{
+  "name": "money-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Money Tracker - static front end with AWS Amplify (Cognito, AppSync, DynamoDB) backend",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "sandbox": "ampx sandbox",
+    "sandbox:once": "ampx sandbox once",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/backend-config.test.mjs"
+  },
+  "dependencies": {
+    "@aws-amplify/backend": "^1.25.1",
+    "@aws-amplify/backend-cli": "^1.10.1",
+    "aws-amplify": "^6.22.3",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

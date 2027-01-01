@@ -1,7 +1,7 @@
 {
   "name": "Money Tracker",
   "short_name": "Money",
-  "description": "A private monthly income and expense tracker backed by AWS.",
+  "description": "A private monthly income and expense tracker hosted on AWS Amplify with Cognito, AppSync and DynamoDB.",
   "start_url": "./?src=pwa",
   "display": "standalone",
   "orientation": "portrait",
